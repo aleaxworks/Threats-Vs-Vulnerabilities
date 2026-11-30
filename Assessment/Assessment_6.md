@@ -20,7 +20,7 @@ Analyse the network traffic captured in `packet1.pcap` using Wireshark to identi
 5. Identify the hidden information and retrieve the flag.
 
 ## Flag
-```text
+
 <img width="702" height="658" alt="image" src="https://github.com/user-attachments/assets/9b047d16-fa3b-4dbd-a2bb-54442b5c699f" />
 
 ```
@@ -46,7 +46,7 @@ Analyse the network traffic in `packet2.pcap` using Wireshark and extract the hi
 6. Decode the Base64 string to retrieve the flag.
 
 ## Flag
-```text
+
 <img width="938" height="217" alt="image" src="https://github.com/user-attachments/assets/32553317-5af5-4793-9b00-752cab3145cf" />
 
 ```
