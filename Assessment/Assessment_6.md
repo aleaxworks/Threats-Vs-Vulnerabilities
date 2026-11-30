@@ -26,8 +26,11 @@ Analyse the network traffic captured in `packet1.pcap` using Wireshark to identi
 ```
 
 ## Evidence
+<img width="709" height="315" alt="image" src="https://github.com/user-attachments/assets/6c4c2273-1a3b-4b8d-95df-6eb66aea66bf" />
 
-<img width="709" height="315" alt="image" src="https://github.com/user-attachments/assets/0be6bddb-ec8a-43a2-a950-2e2a3156a1f0" />
+
+
+
 
 
 
@@ -47,7 +50,6 @@ Analyse the network traffic in `packet2.pcap` using Wireshark and extract the hi
 6. Decode the Base64 string to retrieve the flag.
 
 ## Flag
-
 <img width="938" height="217" alt="image" src="https://github.com/user-attachments/assets/32553317-5af5-4793-9b00-752cab3145cf" />
 
 ```
