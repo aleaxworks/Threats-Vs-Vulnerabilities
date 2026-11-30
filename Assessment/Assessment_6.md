@@ -19,14 +19,9 @@ Analyse the network traffic captured in `packet1.pcap` using Wireshark to identi
 4. Inspect packet details and data.
 5. Identify the hidden information and retrieve the flag.
 
-## Flag
-
-<img width="702" height="658" alt="image" src="https://github.com/user-attachments/assets/9b047d16-fa3b-4dbd-a2bb-54442b5c699f" />
-
-```
-
 ## Evidence
 <img width="709" height="315" alt="image" src="https://github.com/user-attachments/assets/6c4c2273-1a3b-4b8d-95df-6eb66aea66bf" />
+<img width="702" height="658" alt="image" src="https://github.com/user-attachments/assets/ac208ffd-6834-495e-9706-baa9f4875e0f" />
 
 
 
@@ -51,8 +46,6 @@ Analyse the network traffic in `packet2.pcap` using Wireshark and extract the hi
 
 ## Flag
 <img width="938" height="217" alt="image" src="https://github.com/user-attachments/assets/32553317-5af5-4793-9b00-752cab3145cf" />
-
-```
 
 ## Evidence
 <img width="938" height="474" alt="image" src="https://github.com/user-attachments/assets/4774c8bb-46e0-488f-b0b2-58324dc1e62d" />
