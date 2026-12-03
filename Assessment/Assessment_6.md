@@ -1,12 +1,434 @@
+# LAB A: NMAP
 
-# VULNERABILITY ANALYSIS – FILE ANALYSIS (W6 & W7)
+## A.1 Objective
 
-**Subject:** Vulnerability Analysis  
-**Course Code:** IKB21004 & IKB21403  
-**Task:** File Analysis – Scanning Result
+The objective of this lab is to learn how to use Nmap to perform port scanning, identify open ports, detect running services, and understand the differences between scanning options.
+
+## A.2 Lab Environment
+
+| Item | Details |
+|---|---|
+| Operating System | Kali Linux |
+| Scanning Tool | Nmap 7.99 |
+| Target | Localhost |
+| IP Address | 127.0.0.1 |
+| Target Port | 8000 |
+| Service | Python HTTP Server |
+
+## A.3 Preparation of the Scanning Target
+
+First, Kali Linux was started and the terminal was opened. The package list was updated using the following command.
+
+```bash
+sudo apt update
+```
+
+A new directory named `lab` was created to organize the lab files.
+
+```bash
+mkdir lab
+cd lab
+```
+
+Next, a directory named `http-server` was created to store the web server file.
+
+```bash
+mkdir http-server
+cd http-server
+```
+
+An HTML file was created using the following command.
+
+```bash
+echo '<html><body><h1>Welcome to the Nmap Lab</h1></body></html>' > index.html
+```
+
+The Python HTTP server was started on port 8000.
+
+```bash
+python3 -m http.server 8000
+```
+
+The server was used as the scanning target for the Nmap and Metasploit exercises.
+
+### Evidence
+
+<img width="502" height="77" alt="image" src="https://github.com/user-attachments/assets/1ed8b3ec-4fa9-4179-9752-4b615cf4c066" />
+
+*Figure 1 shows the Python HTTP server running on port 8000.*
+
+## A.4 Basic Nmap Scan
+
+A new terminal was opened to perform the scan while the Python HTTP server continued running.
+
+### Command
+
+```bash
+nmap -p 8000 localhost
+```
+
+### Result
+
+```text
+PORT     STATE  SERVICE
+8000/tcp open   http-alt
+```
+
+### Findings
+
+Nmap identified port 8000 as open on localhost.
+
+### Analysis
+
+The result indicates that the Python HTTP server was running and accepting connections on port 8000. Nmap was able to identify the open port and its associated service name.
+
+### Evidence
+
+<img width="928" height="303" alt="image" src="https://github.com/user-attachments/assets/669450fc-62ac-4be4-8f3c-22f5caa2cae5" />
+
+
+*Figure 2 shows the basic Nmap scan identifying port 8000 as open.*
+
+## A.5 Nmap Scanning with Different Options
+
+The scan was repeated using different Nmap options to examine the differences in the scanning output.
+
+### A.5.1 Service Version Detection (-sV)
+
+**Command:**
+
+```bash
+nmap -sV -p 8000 localhost
+```
+
+**Result:**
+
+```text
+8000/tcp open http-alt SimpleHTTPServer 0.6 (Python 3.14.7)
+```
+
+**Findings:**
+
+Nmap identified the service running on port 8000 as a Python-based HTTP server.
+
+**Analysis:**
+
+The `-sV` option attempts to identify the service and software version running on an open port. Compared to the basic scan, the output provides more detailed information about the service.
+
+**Evidence:**
+
+<img width="975" height="455" alt="image" src="https://github.com/user-attachments/assets/66307475-cdb1-41b5-8a41-fd46572160bf" />
+
+
+*Figure 3 shows the service version detection result.*
+
+### A.5.2 Verbose Scan (-v)
+
+**Command:**
+
+```bash
+nmap -v -p 8000 localhost
+```
+
+**Findings:**
+
+The verbose scan provided additional information about the scanning process, including the target and scan progress.
+
+**Analysis:**
+
+The `-v` option increases the level of detail displayed during scanning. It provides more information about the scan process compared to the basic Nmap command.
+
+**Evidence:**
+
+<img width="975" height="323" alt="image" src="https://github.com/user-attachments/assets/877a1801-abca-4882-bb49-9d807a381207" />
+
+
+*Figure 4 shows the verbose scanning output.*
+
+### A.5.3 TCP Connect Scan (-sT)
+
+**Command:**
+
+```bash
+nmap -sT -p 8000 localhost
+```
+
+**Findings:**
+
+The scan identified port 8000 as open.
+
+**Analysis:**
+
+The `-sT` option performs a TCP Connect scan. It attempts to establish a full TCP connection to the target port to determine whether the service is accessible.
+
+Compared to a SYN scan, a TCP Connect scan completes the TCP handshake when the port is open.
+
+**Evidence:**
+
+<img width="870" height="313" alt="image" src="https://github.com/user-attachments/assets/1d167175-97ce-4219-b4dd-3d72bf0b4419" />
+
+
+*Figure 5 shows the TCP Connect scan result.*
+
+## A.6 Scanning Another Target
+
+Nmap was also used to scan another target as instructed in the lab.
+
+The scan examined the first 100 ports and then ports 1 to 1000.
+
+### Scan 1: First 100 Ports
+
+```bash
+nmap -p 1-100 <authorized-target>
+```
+
+### Scan 2: Ports 1-1000
+
+```bash
+nmap -p 1-1000 <authorized-target>
+```
+
+**Findings and Analysis:**
+
+The scans were used to identify open ports within the specified ranges. Scanning a range of ports helps determine which network services may be accessible on a target.
+
+The actual open ports and services depend on the scanning target and should be recorded based on the scan output.
+
+**Evidence:**
+
+<img width="905" height="291" alt="image" src="https://github.com/user-attachments/assets/23021d9d-e611-47c6-b736-9cc3e29b066d" />
+<img width="923" height="284" alt="image" src="https://github.com/user-attachments/assets/9c45b645-2be2-4cb2-94cf-f0c333ed8a51" />
+
+*Figure 6 shows the Nmap port range scanning results.*
+
+## A.7 Lab A Findings
+
+| Scan | Option | Finding |
+|---|---|---|
+| Basic Scan | -p 8000 | Port 8000 open |
+| Service Detection | -sV | Python HTTP Server detected |
+| Verbose Scan | -v | Additional scan information displayed |
+| TCP Connect Scan | -sT | Port 8000 open |
+| Port Range Scan | -p 1-100 | No open ports identified in the captured result |
+| Port Range Scan | -p 1-1000 | No open ports identified in the captured result |
+
+## A.8 Lab A Conclusion
+
+Nmap was successfully used to perform port scanning and service detection on the local system.
+
+The scan identified port 8000 as open and detected the Python HTTP server running on the target. Different scanning options provided additional information about the target and the scanning process.
+
+The lab demonstrated how Nmap can be used to identify accessible network ports and gather information about services running on a system.
 
 ---
 
+# LAB B: METASPLOIT - PORT SCANNING
+
+## B.1 Objective
+
+The objective of Lab B is to use Metasploit Framework to perform SYN port scanning and identify open TCP ports on a target system.
+
+The scanning results are compared with the results obtained from Nmap.
+
+## B.2 Opening Metasploit
+
+Metasploit Framework was opened in Kali Linux using the following command.
+
+```bash
+sudo msfconsole
+```
+
+The Metasploit console was successfully started.
+
+### Evidence
+
+<img width="810" height="358" alt="image" src="https://github.com/user-attachments/assets/6ca99597-0666-429b-aa50-fb3589a6bd77" />
+
+
+*Figure 7 shows Metasploit Framework running in Kali Linux.*
+
+## B.3 Searching for Port Scanning Modules
+
+The port scanning modules were searched using the following command.
+
+```bash
+search portscan
+```
+
+The SYN port scanning module was selected.
+
+```bash
+use auxiliary/scanner/portscan/syn
+```
+
+### Findings
+
+The selected module was:
+
+`auxiliary/scanner/portscan/syn`
+
+### Analysis
+
+The SYN scanner is used to identify open TCP ports by sending SYN probes and examining the responses.
+
+This method is commonly known as half-open scanning because it does not normally complete the full TCP handshake.
+
+### Evidence
+
+<img width="524" height="43" alt="image" src="https://github.com/user-attachments/assets/5e470caa-8a9a-4a14-a007-522aade81962" />
+
+
+*Figure 8 shows the selected SYN port scanning module.*
+
+## B.4 Configuring the SYN Scanner
+
+The scanner was configured with the target IP address and port range.
+
+### Commands
+
+```bash
+set RHOSTS 10.0.2.15
+set PORTS 8000
+set THREADS 20
+show options
+```
+
+### Configuration
+
+| Option | Value |
+|---|---|
+| Module | auxiliary/scanner/portscan/syn |
+| RHOSTS | 10.0.2.15 |
+| PORTS | 8000 |
+| THREADS | 20 |
+| INTERFACE | eth0 |
+
+### Analysis
+
+The target address was set to the Kali Linux IP address. Port 8000 was selected because the Python HTTP server was running on that port.
+
+The thread count was configured to 20 according to the lab instructions.
+
+### Evidence
+
+<img width="653" height="415" alt="image" src="https://github.com/user-attachments/assets/2e75bcc9-d5c5-45f6-a551-476cfd0bd058" />
+
+
+
+*Figure 9 shows the Metasploit SYN scanner configuration.*
+
+## B.5 Running the SYN Port Scan
+
+The SYN scanning module was executed using the following command.
+
+```bash
+run
+```
+
+### Result
+
+```text
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+```
+
+### Findings
+
+The Metasploit SYN scanning process completed, but the output did not display port 8000 as open.
+
+### Analysis
+
+Although the scanning process completed, the result did not confirm that port 8000 was open.
+
+The Nmap scan had already identified port 8000 as open on the same target. Therefore, the Metasploit SYN scan did not produce the same visible result in this test.
+
+This demonstrates that completing a scanning process does not necessarily mean that an open port has been successfully identified.
+
+### Evidence
+<img width="665" height="99" alt="image" src="https://github.com/user-attachments/assets/ccc21e41-9307-4905-88c0-ef5cc078d813" />
+
+*Figure 10 shows the Metasploit SYN scan execution result.*
+
+## B.6 Additional TCP Port Scan
+
+An additional TCP port scanning module was used to verify whether port 8000 was accessible on localhost.
+
+### Commands
+
+```bash
+use auxiliary/scanner/portscan/tcp
+set RHOSTS 127.0.0.1
+set PORTS 8000
+set THREADS 20
+run
+```
+
+### Result
+
+```text
+[+] 127.0.0.1 - 127.0.0.1:8000 - TCP OPEN
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+```
+
+### Findings
+
+| Item | Result |
+|---|---|
+| Target | 127.0.0.1 |
+| Port | 8000 |
+| Status | TCP OPEN |
+| Threads | 20 |
+
+### Analysis
+
+The TCP scanner successfully identified port 8000 as open on localhost.
+
+This result confirmed that the Python HTTP server was accessible through the local system.
+
+However, the TCP scan uses a different scanning module from the SYN scanner. Therefore, the TCP result should be reported as an additional verification and not as the result of the SYN scan.
+
+### Evidence
+
+<img width="530" height="88" alt="image" src="https://github.com/user-attachments/assets/951cdefe-7fe2-4255-8615-0aa7f6671980" />
+
+
+*Figure 11 shows the Metasploit TCP scanning result identifying port 8000 as open.*
+
+## B.7 Comparison Between Nmap and Metasploit
+
+| Criteria | Nmap | Metasploit SYN | Metasploit TCP |
+|---|---|---|---|
+| Target | 10.0.2.15 | 10.0.2.15 | 127.0.0.1 |
+| Port | 8000 | 8000 | 8000 |
+| Scanning Method | SYN scan / TCP Connect | SYN port scanning | TCP port scanning |
+| Scan Completed | Yes | Yes | Yes |
+| Open Port Detected | Yes | Not displayed | Yes |
+
+### Analysis
+
+Nmap successfully identified port 8000 as open on the target system.
+
+The Metasploit SYN scanner completed its scanning process but did not display the open port result. However, the Metasploit TCP scanner successfully identified port 8000 as open on localhost.
+
+The results demonstrate that different scanning tools and modules may produce different outputs depending on the scanning method and target configuration.
+
+## B.8 Lab B Conclusion
+
+Metasploit Framework was used to perform SYN and TCP port scanning.
+
+The SYN scanning module completed the scanning process but did not display an open port result. The additional TCP scanning module successfully identified port 8000 as open on localhost.
+
+The lab demonstrated how Metasploit can be used to scan network ports and how scanning results can be compared with Nmap to understand the differences between scanning methods.
+
+---
+
+# REFERENCES
+
+- Nmap Official Documentation: https://nmap.org/book/man.html
+- Metasploit Documentation: https://docs.metasploit.com/
+  
+# LAB C
 # Question 1: Analyse packet1.pcap and Find the Flag
 
 ## Objective
