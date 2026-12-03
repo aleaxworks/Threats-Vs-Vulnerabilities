@@ -14,7 +14,7 @@
 7. [Limitations](#7-limitations)
 8. [References](#8-references)
 
-#Lab A
+## Lab A
 
 ## A.1 Objective
 
@@ -618,17 +618,15 @@ Reference: https://nvd.nist.gov/vuln/detail/CVE-2020-1938
 ---
 # Interpretation & Analysis
 
-The lab demonstrated how different scanning and network analysis tools can be used to identify open ports, running services, network traffic information, and potential security vulnerabilities.
+In this lab, Nmap and Metasploit were used to scan ports and identify services running on the target systems. Nmap successfully detected port 8000 as open on localhost, which showed that the Python HTTP server was running and accessible.
 
-Nmap successfully identified port 8000 as open on localhost, confirming that the Python HTTP server was accessible through the local system. Service version detection provided additional information about the running service.
+Metasploit was also used to perform SYN and TCP port scanning. The SYN scan detected port 80 as open on the target host, while the TCP scan detected port 8000 as open on localhost. This showed that different scanning methods can be used to identify open ports.
 
-Metasploit was used to perform SYN and TCP port scanning. The SYN scan identified port 80 as open on the target host, while the TCP scan successfully detected port 8000 as open on localhost. This demonstrated how different scanning modules can be used to examine network ports.
+For Lab C, the PCAP files were analysed to find information from the captured network traffic. The Nmap output was also examined to understand the detected ports and services. TTL values were used to estimate the operating systems of the target devices.
 
-The PCAP analysis provided information about captured network communications and helped identify the required flags. Nmap output interpretation and TTL fingerprinting were used to examine network services and estimate the operating systems of target devices.
+The Nessus file was analysed to identify the Ghostcat vulnerability and understand the security risks related to the affected service.
 
-The Nessus analysis focused on the Ghostcat vulnerability to understand the potential security risks associated with vulnerable Apache Tomcat configurations.
-
-Overall, the lab provided practical experience in network scanning, traffic analysis, service identification, and vulnerability assessment.
+Overall, this lab helped to understand how scanning and analysis tools can be used to identify open ports, running services, and possible security issues in a system.
 
 # Limitations
 
