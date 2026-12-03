@@ -1,4 +1,18 @@
-# LAB A: NMAP
+# Lab 6: Scanning (Nmap, Metasploit & File Analysis)
+
+**Name:** _NUR ALEA BATRISYIA BINTI MOHD FADZLY_ · **Class:** _L01-B03_ · **Course:** IKB21403 Vulnerability Analysis · **Deadline:** 4 December 2026
+
+---
+
+## Table of Contents
+1. [Lab Environment](#1-lab-environment)
+2. [Lab A: Nmap](#2-lab-a-nmap)
+3. [Lab B: Metasploit Port Scanning](#3-lab-b-metasploit-port-scanning)
+4. [Lab C: File Analysis (PCAP, Nmap, TTL, Nessus)](#4-lab-c-file-analysis)
+5. [Findings Summary](#5-findings-summary)
+6. [Interpretation & Analysis](#6-interpretation--analysis)
+7. [Limitations](#7-limitations)
+8. [References](#8-references)# LAB A: NMAP
 
 ## A.1 Objective
 
@@ -422,11 +436,6 @@ The SYN scanning module completed the scanning process but did not display an op
 The lab demonstrated how Metasploit can be used to scan network ports and how scanning results can be compared with Nmap to understand the differences between scanning methods.
 
 ---
-
-# REFERENCES
-
-- Nmap Official Documentation: https://nmap.org/book/man.html
-- Metasploit Documentation: https://docs.metasploit.com/
   
 # LAB C
 # Question 1: Analyse packet1.pcap and Find the Flag
@@ -605,10 +614,42 @@ Reference: https://nvd.nist.gov/vuln/detail/CVE-2020-1938
 
 
 ---
+# Interpretation & Analysis
 
-# Conclusion
+The lab demonstrated how different scanning and network analysis tools can be used to identify open ports, running services, network traffic information, and potential security vulnerabilities.
 
-This assignment provided practical experience in analysing network traffic using Wireshark, interpreting Nmap scan results, identifying operating systems through TTL values and analysing vulnerabilities using Nessus.
+Nmap successfully identified port 8000 as open on localhost, confirming that the Python HTTP server was accessible through the local system. Service version detection provided additional information about the running service.
 
-The analysis of Ghostcat also demonstrated the importance of identifying security weaknesses, understanding their potential impact and applying appropriate security measures.
+Metasploit was used to perform SYN and TCP port scanning. The SYN scan identified port 80 as open on the target host, while the TCP scan successfully detected port 8000 as open on localhost. This demonstrated how different scanning modules can be used to examine network ports.
+
+The PCAP analysis provided information about captured network communications and helped identify the required flags. Nmap output interpretation and TTL fingerprinting were used to examine network services and estimate the operating systems of target devices.
+
+The Nessus analysis focused on the Ghostcat vulnerability to understand the potential security risks associated with vulnerable Apache Tomcat configurations.
+
+Overall, the lab provided practical experience in network scanning, traffic analysis, service identification, and vulnerability assessment.
+
+# Limitations
+
+Several limitations were identified during the lab activities:
+
+- The Nmap scans were limited to the selected targets and port ranges.
+- The localhost scan only examined services accessible within the Kali Linux environment.
+- Metasploit scanning results depended on the selected scanning module and target configuration.
+- Port scanning can identify open ports but cannot confirm whether the services are vulnerable.
+- PCAP analysis was limited to the network traffic available in the provided capture files.
+- OS fingerprinting using TTL values provides an estimation and may not always identify the exact operating system.
+- Nessus findings depend on the available scan data and vulnerability detection capabilities.
+- The lab activities did not include a complete exploitation or penetration testing assessment.
+
+# REFERENCES
+
+1. Nmap Project. Nmap Reference Guide. https://nmap.org/book/man.html
+2. Metasploit Documentation. https://docs.metasploit.com/
+3. Kali Linux Documentation. https://www.kali.org/docs/
+4. Wireshark User Guide. https://www.wireshark.org/docs/
+5. Tenable. Nessus Documentation. https://docs.tenable.com/nessus/
+6. Apache Tomcat Documentation. https://tomcat.apache.org/
+
+
+
 
