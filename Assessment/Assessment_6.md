@@ -12,7 +12,9 @@
 5. [Findings Summary](#5-findings-summary)
 6. [Interpretation & Analysis](#6-interpretation--analysis)
 7. [Limitations](#7-limitations)
-8. [References](#8-references)# LAB A: NMAP
+8. [References](#8-references)
+
+#Lab A
 
 ## A.1 Objective
 
